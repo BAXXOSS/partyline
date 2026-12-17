@@ -121,9 +121,11 @@ $("citySel").addEventListener("change", e => { st.city = e.target.value; if (st.
 // clock
 const tick = () => {
   const n = new Date();
-  $("clock").innerHTML = n.toLocaleTimeString("en-GB", { hour12: false })
-    .split("").map(c => `<span class="${c === ":" ? "cl" : "dg"}">${c}</span>`).join("");
-  $("today").textContent = n.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).toUpperCase();
+  // built by hand: browser date formatting can slip invisible direction marks into the text
+  const hms = [n.getHours(), n.getMinutes(), n.getSeconds()].map(x => String(x).padStart(2, "0"));
+  $("clock").innerHTML = hms.map(p => [...p].map(d => `<span class="dg">${d}</span>`).join("")).join('<span class="cl" aria-hidden="true"></span>');
+  $("clock").setAttribute("aria-label", hms.join(":"));
+  $("today").textContent = `${DOW[n.getDay()]} ${n.getDate()} ${MON[n.getMonth()]}`;
 };
 tick(); setInterval(tick, 1000);
 
