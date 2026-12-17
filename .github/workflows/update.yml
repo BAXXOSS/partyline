@@ -32,7 +32,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site/data
-          cp index.html app.js chrome.svg _site/
+          cp index.html app.js _site/
           cp data/events.json data/places.json _site/data/
       - uses: actions/upload-pages-artifact@v3
         with:
