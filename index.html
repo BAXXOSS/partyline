@@ -11,9 +11,9 @@
 <style>
 @property --h{syntax:"<number>";inherits:true;initial-value:135}
 :root{color-scheme:dark;--h:135;--bg:#000}
-/* every colour comes from one hue (--h). The page stays green; the entry screen and top bar cycle the rainbow */
-:root,#intro,header{--ink:hsl(var(--h) 100% 62%);--dim:hsl(var(--h) 66% 40%);--faint:hsl(var(--h) 60% 10%);--line:hsl(var(--h) 62% 19%);--hot:hsl(var(--h) 100% 90%);--soft:hsl(var(--h) 100% 62% / .35);--glow:0 0 6px hsl(var(--h) 100% 62% / .65),0 0 18px hsl(var(--h) 100% 62% / .25)}
-#intro,header{color:var(--ink);animation:rainbow 16s linear infinite}
+/* every colour comes from one hue (--h). The page stays green; the entry screen, top bar and intro section cycle the rainbow */
+:root,#intro,header,.hero{--ink:hsl(var(--h) 100% 62%);--dim:hsl(var(--h) 66% 40%);--faint:hsl(var(--h) 60% 10%);--line:hsl(var(--h) 62% 19%);--hot:hsl(var(--h) 100% 90%);--soft:hsl(var(--h) 100% 62% / .35);--glow:0 0 6px hsl(var(--h) 100% 62% / .65),0 0 18px hsl(var(--h) 100% 62% / .25)}
+#intro,header,.hero{color:var(--ink);animation:rainbow 16s linear infinite}
 #intro.gone{animation:none}
 @keyframes rainbow{from{--h:135}to{--h:495}}
 *{box-sizing:border-box;min-width:0}
@@ -37,7 +37,8 @@ button:hover{border-color:var(--ink)}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
 .scene:hover .cube{animation-duration:3s}
 .face{position:absolute;inset:0;display:grid;place-items:center;border:2px solid var(--ink);background:hsl(var(--h) 100% 62% / .06);box-shadow:inset 0 0 30px var(--soft),0 0 22px var(--soft);font-family:"Orbitron",sans-serif;font-weight:800;font-size:30px;text-shadow:var(--glow);color:var(--ink)}
-.face small{display:block;font:22px "VT323",monospace;color:var(--dim)}
+.face{transform-style:preserve-3d}.face>div{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face small{display:block;font:18px "VT323",monospace;color:var(--dim)}
 .f1{transform:translateZ(100px)}.f2{transform:rotateY(180deg) translateZ(100px)}.f3{transform:rotateY(90deg) translateZ(100px)}
 .f4{transform:rotateY(-90deg) translateZ(100px)}.f5{transform:rotateX(90deg) translateZ(100px)}.f6{transform:rotateX(-90deg) translateZ(100px)}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
@@ -111,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;colo
 @media(max-width:900px){.layout,.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.thumb{display:none}.ev{grid-template-columns:64px minmax(0,1fr)}}
 @media(max-width:600px){.ev{grid-template-columns:64px minmax(0,1fr);gap:12px}.date b{font-size:26px}.row > span{width:100%}#clock{font-size:20px}.logo{font-size:18px}}
-@media(prefers-reduced-motion:reduce){#intro,header{animation:none!important}.cube{animation:none;transform:rotateX(-22deg) rotateY(-35deg)}.blink{animation:none}#intro.entering .cube{animation:none}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){#intro,header,.hero{animation:none!important}.cube{animation:none;transform:rotateX(-22deg) rotateY(-35deg)}.blink{animation:none}#intro.entering .cube{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -121,12 +122,12 @@ footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;colo
     <h1 class="seg">THE RADAR</h1>
     <button class="scene" id="enter" aria-label="Enter the site">
       <div class="cube">
-        <div class="face f1"><div>ENTER<small>click the cube</small></div></div>
-        <div class="face f2"><div>4/4<small>124 bpm</small></div></div>
-        <div class="face f3"><div>MCR<small>LDN · LDS · BRS</small></div></div>
-        <div class="face f4"><div>HOUSE<small>tech · deep · disco</small></div></div>
+        <div class="face f1"><div>ENTER<small>house · disco · garage</small></div></div>
+        <div class="face f2"><div>ENTER<small>house · disco · garage</small></div></div>
+        <div class="face f3"><div>ENTER<small>house · disco · garage</small></div></div>
+        <div class="face f4"><div>ENTER<small>house · disco · garage</small></div></div>
         <div class="face f5"><div>UK</div></div>
-        <div class="face f6"><div>ENTER</div></div>
+        <div class="face f6"></div>
       </div>
     </button>
     <p>&gt; click the cube to enter<span class="blink">_</span></p>
