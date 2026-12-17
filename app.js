@@ -82,7 +82,7 @@ function render() {
   $("count").textContent = `${list.length} event${list.length === 1 ? "" : "s"} · ${label}${st.region !== "All" ? " · " + st.region : ""}${st.city !== "All" ? " · " + st.city : ""}${st.genres.length ? " · " + st.genres.join(", ") : ""}`;
   if (!list.length) {
     const c = st.city !== "All" ? st.city : "";
-    $("list").innerHTML = `<div class="empty">Nothing on the radar for that yet.<br>Try a wider time tab${c ? `, or check the live listings for ${esc(c)}: ${links(c)}` : "."}</div>`;
+    $("list").innerHTML = `<div class="empty">Nothing on Partyline for that yet.<br>Try a wider time tab${c ? `, or check the live listings for ${esc(c)}: ${links(c)}` : "."}</div>`;
   } else {
     let last = "", h = "";
     for (const e of list.slice(0, shown)) {

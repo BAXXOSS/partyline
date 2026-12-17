@@ -1,4 +1,4 @@
-# The Radar
+# Partyline
 
 House music events across the UK: tonight, this weekend and the weeks ahead. You can filter by genre, region and city.
 
