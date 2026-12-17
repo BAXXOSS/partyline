@@ -51,12 +51,13 @@ button:hover{border-color:var(--ink)}
 
 /* ---------- site ---------- */
 header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(4px)}
-.bar{max-width:1240px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:800;letter-spacing:.06em;text-decoration:none;margin-inline-end:auto}
-#clock{font-size:26px;font-weight:500;white-space:nowrap}
+/* logo | date | clock in fixed grid columns: the clock box has a set width, so nothing it does can move the date */
+.bar{max-width:1240px;margin:auto;padding:10px 18px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.logo{font-size:22px;font-weight:800;letter-spacing:.06em;text-decoration:none;justify-self:start}
+#clock{font-size:26px;font-weight:500;white-space:nowrap;width:6.3em;overflow:visible}
 /* every character gets a fixed-width slot, so the clock never changes width as the seconds tick */
 #clock .dg{display:inline-block;width:.86em;text-align:center}#clock .cl{display:inline-block;width:.4em;text-align:center}
-#today{color:var(--dim);font-size:20px}
+#today{color:var(--ink);opacity:.85;font-size:20px;white-space:nowrap;margin-inline-end:54px}
 main{max-width:1240px;margin:auto;padding:0 18px 60px}
 .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end;padding:36px 0 26px;border-bottom:1px solid var(--line)}
 .hero h2{margin:0 0 10px;font:800 clamp(32px,5vw,52px)/1.05 "Orbitron",sans-serif;text-shadow:var(--glow)}
@@ -115,7 +116,7 @@ form.add input,form.add select{min-height:44px;padding:4px 10px;font-size:18px;w
 footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;color:var(--dim);font-size:18px}
 @media(max-width:900px){.layout,.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.thumb{display:none}.ev{grid-template-columns:64px minmax(0,1fr)}}
-@media(max-width:600px){.ev{grid-template-columns:64px minmax(0,1fr);gap:12px}.date b{font-size:26px}.row > span{width:100%}#clock{font-size:20px}.logo{font-size:18px}}
+@media(max-width:600px){.ev{grid-template-columns:64px minmax(0,1fr);gap:12px}.date b{font-size:26px}.row > span{width:100%}#clock{font-size:18px}.logo{font-size:15px}#today{font-size:16px;margin-inline-end:20px}.bar{padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){#intro,header,.hero{animation:none!important}.cube{animation:none;transform:rotateX(-22deg) rotateY(-35deg)}.blink{animation:none}#intro.entering .cube{animation:none}*{transition:none!important}}
 </style>
 </head>
