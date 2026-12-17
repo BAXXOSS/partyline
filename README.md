@@ -13,7 +13,7 @@ The site is static and hosted free on GitHub Pages. A GitHub Actions job runs ev
    - `SKIDDLE_API_KEY`
    - `TICKETMASTER_API_KEY`
 3. **Turn on Pages:** go to Settings → Pages → Build and deployment → Source, and pick **GitHub Actions**.
-4. **Run it once:** go to Actions → "Update events and deploy" → Run workflow. The site's address appears in the run's deploy step. It's normally `https://<your-username>.github.io/the-radar/`.
+4. **Run it once:** go to Actions → "Update events and deploy" → Run workflow. The site's address appears in the run's deploy step. It's normally `https://<your-username>.github.io/partyline/`.
 
 After that it refreshes on its own every 3 hours. If a key is missing or an API is down, the site still deploys with the other sources. The "Feed status" box on the page shows what happened.
 
