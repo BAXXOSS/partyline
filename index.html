@@ -36,9 +36,11 @@ button:hover{border-color:var(--ink)}
 .scene{width:200px;height:200px;perspective:800px;cursor:pointer;background:none;border:0;padding:0}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
 .scene:hover .cube{animation-duration:3s}
-.face{position:absolute;inset:0;display:grid;place-items:center;border:2px solid var(--ink);background:hsl(var(--h) 100% 62% / .06);box-shadow:inset 0 0 30px var(--soft),0 0 22px var(--soft);font-family:"Orbitron",sans-serif;font-weight:800;font-size:30px;text-shadow:var(--glow);color:var(--ink)}
-.face{transform-style:preserve-3d}.face>div{backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.face small{display:block;font:18px "VT323",monospace;color:var(--dim)}
+.face,.lbl{position:absolute;inset:0}
+.face{border:2px solid var(--ink);background:hsl(var(--h) 100% 62% / .06);box-shadow:inset 0 0 30px var(--soft),0 0 22px var(--soft)}
+/* text sits on its own layer per side, hidden while that side faces away (so it never shows through mirrored) */
+.lbl{display:grid;place-content:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-family:"Orbitron",sans-serif;font-weight:800;font-size:30px;text-shadow:var(--glow);color:var(--ink)}
+.lbl small{display:block;font:18px "VT323",monospace;color:var(--dim)}
 .f1{transform:translateZ(100px)}.f2{transform:rotateY(180deg) translateZ(100px)}.f3{transform:rotateY(90deg) translateZ(100px)}
 .f4{transform:rotateY(-90deg) translateZ(100px)}.f5{transform:rotateX(90deg) translateZ(100px)}.f6{transform:rotateX(-90deg) translateZ(100px)}
 @keyframes spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
@@ -122,12 +124,17 @@ footer{border-top:1px solid var(--line);padding:22px 18px;text-align:center;colo
     <h1 class="seg">THE RADAR</h1>
     <button class="scene" id="enter" aria-label="Enter the site">
       <div class="cube">
-        <div class="face f1"><div>ENTER<small>House • Tech • Disco</small></div></div>
-        <div class="face f2"><div>ENTER<small>House • Tech • Disco</small></div></div>
-        <div class="face f3"><div>ENTER<small>House • Tech • Disco</small></div></div>
-        <div class="face f4"><div>ENTER<small>House • Tech • Disco</small></div></div>
-        <div class="face f5"><div>UK</div></div>
+        <div class="face f1"></div>
+        <div class="face f2"></div>
+        <div class="face f3"></div>
+        <div class="face f4"></div>
+        <div class="face f5"></div>
         <div class="face f6"></div>
+        <div class="lbl f1">ENTER<small>House • Tech • Disco</small></div>
+        <div class="lbl f2">ENTER<small>House • Tech • Disco</small></div>
+        <div class="lbl f3">ENTER<small>House • Tech • Disco</small></div>
+        <div class="lbl f4">ENTER<small>House • Tech • Disco</small></div>
+        <div class="lbl f5">UK</div>
       </div>
     </button>
     <p>&gt; click the cube to enter<span class="blink">_</span></p>
