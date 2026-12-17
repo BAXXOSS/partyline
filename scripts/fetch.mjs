@@ -67,6 +67,18 @@ function nearest(lat, lon) {
   for (const p of places) { const d = distKm(lat, lon, p.lat, p.lon); if (d < bd) { bd = d; best = p; } }
   return { p: best, km: bd };
 }
+// Skiddle also sells tickets abroad (Tenerife, Ibiza, Dublin…): keep the UK only.
+function inUK(lat, lon, country) {
+  const c = String(country || "").trim().toLowerCase();
+  if (c && !/^(gb|gbr|uk|united kingdom|great britain|england|scotland|wales|northern ireland)$/.test(c)) return false;
+  const la = Number(lat), lo = Number(lon);
+  if (!Number.isFinite(la) || !Number.isFinite(lo) || (!la && !lo)) return true; // no coordinates: trust the town match
+  if (la < 49.8 || la > 60.9 || lo < -8.7 || lo > 1.8) return false;
+  if (lo < -5.45 && la > 51.3 && la < 54.02) return false; // Republic of Ireland south of NI (Cornwall sits below 51.3)
+  const fermanagh = la > 54.1 && la < 54.6 && lo > -8.2;
+  if (lo < -7.5 && la < 55.5 && !fermanagh) return false;  // Republic of Ireland west of NI (Donegal, Sligo…)
+  return true;
+}
 // Returns {c: city name shown on the site, r: region}
 function placeFor(town, lat, lon) {
   const t = String(town || "").trim();
@@ -105,6 +117,7 @@ async function skiddle(apiKey) {
       // e.g. a drum & bass night that only mentions "house" in its blurb
       if (offTopic && !genresFrom(genreNames).length) continue;
       const v = e.venue || {};
+      if (!inUK(v.latitude, v.longitude, v.country)) continue;
       const pl = placeFor(v.town, v.latitude, v.longitude);
       if (!pl) continue;
       const doors = e.openingtimes?.doorsopen, close = e.openingtimes?.doorsclose;
@@ -114,7 +127,7 @@ async function skiddle(apiKey) {
         time: doors ? `${doors.slice(0, 5)}${close ? " – " + close.slice(0, 5) : ""}` : undefined,
         t: e.eventname, v: v.name, c: pl.c, r: pl.r, g,
         lu: (e.artists || []).map(a => a.name).filter(Boolean).slice(0, 14).join(" · ") || undefined,
-        p: min ? (max && Number(max) > Number(min) ? `£${min} – £${max}` : `from £${min}`) : (e.entryprice || undefined),
+        p: min ? (max && Number(max) > Number(min) ? `£${min} – £${max}` : `from £${min}`) : (e.entryprice ? (/^\d+(\.\d+)?$/.test(String(e.entryprice).trim()) ? `£${String(e.entryprice).trim()}` : String(e.entryprice)) : undefined),
         img: e.imageurl || undefined, url: e.link, src: "Skiddle",
       });
     }
