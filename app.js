@@ -121,7 +121,8 @@ $("citySel").addEventListener("change", e => { st.city = e.target.value; if (st.
 // clock
 const tick = () => {
   const n = new Date();
-  $("clock").textContent = n.toLocaleTimeString("en-GB", { hour12: false });
+  $("clock").innerHTML = n.toLocaleTimeString("en-GB", { hour12: false })
+    .split("").map(c => `<span class="${c === ":" ? "cl" : "dg"}">${c}</span>`).join("");
   $("today").textContent = n.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }).toUpperCase();
 };
 tick(); setInterval(tick, 1000);
